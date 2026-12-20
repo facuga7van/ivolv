@@ -209,3 +209,19 @@ The ticket's literal "ends with `p2p-autopilot-on`, `p2p-bot-emily` and `p2p-acc
 - Run the live test in §4.3 (it sends a real iMessage from Ivolv's line) and its cleanup.
 - Linear lifecycle (In Progress → In Review + Yash + comment). Nothing was touched in Linear.
 - Decide on the snap-ghl follow-up (twin-aware `legacy-tag-prefix`) so "green in health" becomes reachable, and on the two follow-ups in decision 3.
+
+## 7. Applied (2026-12-20 17:43-17:46 UTC, Facu's yes relayed by the coordinator)
+
+Pre-checks: `refresh_space`, versions by id v8 / v3 / v3 / v5, no new `p2p-bot-*` / `p2p-account-*`, 0 active enrolments in all four.
+
+| Step | Job | Result | Read-back |
+|---|---|---|---|
+| 1 · tag | `job_OSy84qpWNisPJoOfmNUb` | `p2p-bot-emilypostcall` created (201), 5 skipped | Re-dry-run of Steps 2-4: `ASSET_TAG_NOT_FOUND` gone; snapshot tags 71 → 72 |
+| 2 · Emily Engage | `job_JKY9YvEwF094Truy6hGj` | v8 → v9, published | diff `+0 ~2 -0`; cards exactly as §1; drip, waits, webhook unchanged |
+| 3 · Dr Fran | `job_0e74Jk7n1D3wLxWmEZdT` | v3 → v4, published | diff `+0 ~2 -0`; cards exactly as §1; trigger unchanged |
+| 4 · Post Call | `job_3BqXjmJkBjd6Tws94Vwq` | v3 → v4, published | diff `+0 ~2 -0`; cards exactly as §1 |
+| 5 · make emily answer | `job_MnbGrpSgq0Of1dk23pd7` | v5 → v6, published | diff `+0 ~2 -0`; cards exactly as §1 |
+
+Final `refresh_space`: live = captured (v9 / v4 / v4 / v6). Health lights as expected: red / red / red / amber, all from `legacy-tag-prefix` on the kept `whatsnap-` twins plus the `gate-tag-unwritten` warns. Rollback versions, if ever needed: v9 / v4 / v4 / v6.
+
+Still pending (Facu): live test §4.3 with its cleanup, Linear lifecycle, twin-aware health rule decision.
